@@ -43,8 +43,10 @@ class RegisteredUserController extends Controller
 
         event(new Registered($user));
 
-        Auth::login($user);
+        // 1. HAPUS ATAU KOMENTARI BARIS INI:
+        // Auth::login($user); 
 
-        return redirect(route('dashboard', absolute: false));
+        // 2. UBAH REDIRECT KE HALAMAN LOGIN DENGAN PESAN SUKSES:
+        return redirect()->route('login')->with('status', 'Registrasi berhasil! Silakan login menggunakan akun Anda.');
     }
 }
